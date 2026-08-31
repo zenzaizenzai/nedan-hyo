@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>値段表 - 価格比較アプリ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>値段表</h1>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" id="search-input" placeholder="商品名で検索..." aria-label="商品名で検索">
+    <div class="toolbar-buttons">
+      <button id="add-product-btn" class="btn btn-primary">＋ 商品を追加</button>
+      <button id="add-store-btn" class="btn btn-secondary">＋ お店を追加</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="table-container">
+      <table id="price-table">
+        <thead>
+          <tr id="table-header-row">
+            <th class="sticky-col">商品</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+        </tbody>
+      </table>
+    </div>
+    <p id="empty-message" class="empty-message">商品とお店を追加して、価格比較を始めましょう。</p>
+  </main>
+
+  <!-- モーダル：商品追加 -->
+  <div id="modal-product" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2>商品を追加</h2>
+      <form id="form-product">
+        <input type="text" id="input-product-name" placeholder="商品名" required autocomplete="off">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" data-close="modal-product">キャンセル</button>
+          <button type="submit" class="btn btn-primary">追加</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル：お店追加 -->
+  <div id="modal-store" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2>お店を追加</h2>
+      <form id="form-store">
+        <input type="text" id="input-store-name" placeholder="店名" required autocomplete="off">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" data-close="modal-store">キャンセル</button>
+          <button type="submit" class="btn btn-primary">追加</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル：価格入力 -->
+  <div id="modal-price" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2 id="price-modal-title">価格を入力</h2>
+      <form id="form-price">
+        <div class="price-input-wrapper">
+          <input type="number" id="input-price" placeholder="価格" min="0" step="1" autocomplete="off" inputmode="numeric">
+          <span class="price-unit">円</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" data-close="modal-price">キャンセル</button>
+          <button type="button" id="btn-price-clear" class="btn btn-danger">クリア</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
